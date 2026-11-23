@@ -1,0 +1,154 @@
+
+{
+    "operations": [
+        {
+            "action": "create_port",
+            "latitude": 50.45,
+            "longitude": 30.52
+        },
+        {
+            "action": "create_port",
+            "latitude": 46.48,
+            "longitude": 30.73
+        },
+        {
+            "action": "create_port",
+            "latitude": 43.29,
+            "longitude": 5.37
+        },
+        {
+            "action": "create_container",
+            "weight": 1200,
+            "portId": 0
+        },
+        {
+            "action": "create_container",
+            "weight": 4500,
+            "portId": 0
+        },
+        {
+            "action": "create_container",
+            "weight": 2500,
+            "type": "R",
+            "portId": 0
+        },
+        {
+            "action": "create_container",
+            "weight": 3000,
+            "type": "L",
+            "portId": 1
+        },
+        {
+            "action": "create_container",
+            "weight": 800,
+            "portId": 1
+        },
+        {
+            "action": "create_container",
+            "weight": 5000,
+            "portId": 2
+        },
+        {
+            "action": "create_ship",
+            "portId": 0,
+            "fuel": 20000000,
+            "fuelConsumptionPerKM": 10,
+            "totalWeightCapacity": 20000,
+            "maxNumberOfAllContainers": 10,
+            "maxNumberOfHeavyContainers": 3,
+            "maxNumberOfRefrigeratedContainers": 2,
+            "maxNumberOfLiquidContainers": 2
+        },
+        {
+            "action": "create_ship",
+            "portId": 1,
+            "fuel": 40000000,
+            "fuelConsumptionPerKM": 8,
+            "totalWeightCapacity": 15000,
+            "maxNumberOfAllContainers": 8,
+            "maxNumberOfHeavyContainers": 2,
+            "maxNumberOfRefrigeratedContainers": 2,
+            "maxNumberOfLiquidContainers": 2
+        },
+        {
+            "action": "load",
+            "shipId": 0,
+            "containerId": 0
+        },
+        {
+            "action": "load",
+            "shipId": 0,
+            "containerId": 1
+        },
+        {
+            "action": "load",
+            "shipId": 0,
+            "containerId": 2
+        },
+        {
+            "action": "load",
+            "shipId": 1,
+            "containerId": 3
+        },
+        {
+            "action": "load",
+            "shipId": 1,
+            "containerId": 4
+        },
+        {
+            "action": "sail_to",
+            "shipId": 0,
+            "portId": 1
+        },
+        {
+            "action": "unload",
+            "shipId": 0,
+            "containerId": 0
+        },
+        {
+            "action": "sail_to",
+            "shipId": 1,
+            "portId": 2
+        },
+        {
+            "action": "unload",
+            "shipId": 1,
+            "containerId": 3
+        },
+        {
+            "action": "refuel",
+            "shipId": 0,
+            "amount": 50000000
+        },
+        {
+            "action": "sail_to",
+            "shipId": 0,
+            "portId": 2
+        },
+        {
+            "action": "load",
+            "shipId": 0,
+            "containerId": 3
+        },
+        {
+            "action": "unload",
+            "shipId": 0,
+            "containerId": 2
+        },
+        {
+            "action": "refuel",
+            "shipId": 1,
+            "amount": 1000000
+        },
+        {
+            "action": "sail_to",
+            "shipId": 1,
+            "portId": 0
+        },
+        {
+            "action": "unload",
+            "shipId": 1,
+            "containerId": 4
+        }
+    ]
+}
