@@ -1,0 +1,63 @@
+random_state: 42
+version: v1
+
+data:
+  csv_path: data/train.csv
+  openml_name: house_prices
+  target: SalePrice
+
+split:
+  validation_size: 0.15
+  test_size: 0.15
+
+paths:
+  artifacts: artifacts
+  docs: docs
+
+features:
+  numeric_zero: [TotalBsmtSF, GarageCars]
+  numeric_median: [OverallQual, GrLivArea, FirstFlrSF, YearBuilt, YrSold, FullBath, TotRmsAbvGrd]
+  categorical: [Neighborhood, KitchenQual, CentralAir]
+  derived: [TotalSF, HouseAge]
+  allowed_values:
+    KitchenQual: [Ex, Gd, TA, Fa, Po]
+    CentralAir: ["Y", "N"]
+  rare_share: 0.01
+
+models:
+  dummy:
+    class: src.models.dummy.DummyModel
+    params: {strategy: median}
+  ridge:
+    class: src.models.ridge.RidgeModel
+    params: {alpha: 10.0}
+  random_forest:
+    class: src.models.forest.RandomForestModel
+    params: {n_estimators: 200, random_state: 42}
+  random_forest_depth8:
+    class: src.models.forest.RandomForestModel
+    params: {n_estimators: 200, random_state: 42, max_depth: 8}
+
+scalers:
+  standard:
+    class: src.scaling.scalers.StandardScaling
+  minmax:
+    class: src.scaling.scalers.MinMaxScaling
+  none:
+    class: src.scaling.scalers.NoScaling
+
+selection_metric: mae
+
+main_experiments:
+  - {name: dummy, model: dummy, scaler: none, k: 15, derived: true}
+  - {name: ridge, model: ridge, scaler: standard, k: 15, derived: true}
+  - {name: random_forest, model: random_forest, scaler: none, k: 15, derived: true}
+
+extra_experiments:
+  - {name: ridge_without_derived, model: ridge, scaler: standard, k: 15, derived: false}
+  - {name: ridge_all_features, model: ridge, scaler: standard, k: all, derived: true}
+  - {name: ridge_minmax, model: ridge, scaler: minmax, k: 15, derived: true}
+  - {name: ridge_minmax_all_features, model: ridge, scaler: minmax, k: all, derived: true}
+  - {name: random_forest_without_derived, model: random_forest, scaler: none, k: 15, derived: false}
+  - {name: random_forest_all_features, model: random_forest, scaler: none, k: all, derived: true}
+  - {name: random_forest_depth8, model: random_forest_depth8, scaler: none, k: 15, derived: true}

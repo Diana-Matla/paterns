@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "date": "2026-12-11",
+  "model": "random_forest",
+  "experiment": "random_forest_all_features",
+  "scaler": "none",
+  "selected_features": 39,
+  "metrics_val": {
+    "mae": 16714.551418243096,
+    "rmse": 24787.654306947206,
+    "r2": 0.9021771810829605
+  },
+  "metrics_test": {
+    "mae": 17296.69925456621,
+    "rmse": 27006.509194904054,
+    "r2": 0.9041628037675221
+  },
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.0.5",
+  "numpy_version": "2.4.6",
+  "matplotlib_version": "3.11.2"
+}

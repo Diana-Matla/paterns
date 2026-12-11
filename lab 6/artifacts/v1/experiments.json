@@ -1,0 +1,172 @@
+[
+  {
+    "name": "dummy",
+    "model": "dummy",
+    "scaler": "none",
+    "k": 15,
+    "derived": true,
+    "train": {
+      "mae": 54911.536203522504,
+      "rmse": 79275.96995919159,
+      "r2": -0.04421377558160189
+    },
+    "validation": {
+      "mae": 58741.91780821918,
+      "rmse": 81912.0616051252,
+      "r2": -0.06823062665749902
+    }
+  },
+  {
+    "name": "ridge",
+    "model": "ridge",
+    "scaler": "standard",
+    "k": 15,
+    "derived": true,
+    "train": {
+      "mae": 22189.56318574713,
+      "rmse": 35886.14842541067,
+      "r2": 0.7860265015074249
+    },
+    "validation": {
+      "mae": 20063.181502038435,
+      "rmse": 27816.626814591513,
+      "r2": 0.876809210027553
+    }
+  },
+  {
+    "name": "random_forest",
+    "model": "random_forest",
+    "scaler": "none",
+    "k": 15,
+    "derived": true,
+    "train": {
+      "mae": 7718.869258561644,
+      "rmse": 13192.167955365681,
+      "r2": 0.9710839722305635
+    },
+    "validation": {
+      "mae": 17431.07655294629,
+      "rmse": 25658.464461955085,
+      "r2": 0.8951832627792211
+    }
+  },
+  {
+    "name": "ridge_without_derived",
+    "model": "ridge",
+    "scaler": "standard",
+    "k": 15,
+    "derived": false,
+    "train": {
+      "mae": 21960.176197674504,
+      "rmse": 35734.952330245156,
+      "r2": 0.7878257363634878
+    },
+    "validation": {
+      "mae": 20224.518494014417,
+      "rmse": 27836.281702516128,
+      "r2": 0.8766350583148181
+    }
+  },
+  {
+    "name": "ridge_all_features",
+    "model": "ridge",
+    "scaler": "standard",
+    "k": "all",
+    "derived": true,
+    "train": {
+      "mae": 21108.964090162142,
+      "rmse": 33838.70411237342,
+      "r2": 0.8097460267616934
+    },
+    "validation": {
+      "mae": 19636.71954626129,
+      "rmse": 27547.6880282388,
+      "r2": 0.8791797794728002
+    }
+  },
+  {
+    "name": "ridge_minmax",
+    "model": "ridge",
+    "scaler": "minmax",
+    "k": 15,
+    "derived": true,
+    "train": {
+      "mae": 23535.680126002957,
+      "rmse": 37314.664952941304,
+      "r2": 0.7686521955280156
+    },
+    "validation": {
+      "mae": 22109.44393119928,
+      "rmse": 30918.43367447568,
+      "r2": 0.8478036346788921
+    }
+  },
+  {
+    "name": "ridge_minmax_all_features",
+    "model": "ridge",
+    "scaler": "minmax",
+    "k": "all",
+    "derived": true,
+    "train": {
+      "mae": 22051.101459378235,
+      "rmse": 35155.67893691137,
+      "r2": 0.7946487888862388
+    },
+    "validation": {
+      "mae": 21259.872079929744,
+      "rmse": 29983.052960338682,
+      "r2": 0.8568731821311587
+    }
+  },
+  {
+    "name": "random_forest_without_derived",
+    "model": "random_forest",
+    "scaler": "none",
+    "k": 15,
+    "derived": false,
+    "train": {
+      "mae": 7651.005119051501,
+      "rmse": 13212.88787813673,
+      "r2": 0.97099306854072
+    },
+    "validation": {
+      "mae": 17459.33693321012,
+      "rmse": 26031.913359026526,
+      "r2": 0.8921099256713436
+    }
+  },
+  {
+    "name": "random_forest_all_features",
+    "model": "random_forest",
+    "scaler": "none",
+    "k": "all",
+    "derived": true,
+    "train": {
+      "mae": 7375.075981537136,
+      "rmse": 12760.043836884695,
+      "r2": 0.9729472996413686
+    },
+    "validation": {
+      "mae": 16714.551418243096,
+      "rmse": 24787.654306947206,
+      "r2": 0.9021771810829605
+    }
+  },
+  {
+    "name": "random_forest_depth8",
+    "model": "random_forest_depth8",
+    "scaler": "none",
+    "k": 15,
+    "derived": true,
+    "train": {
+      "mae": 12440.447181553749,
+      "rmse": 17769.68301370508,
+      "r2": 0.9475354864135097
+    },
+    "validation": {
+      "mae": 17474.20298793096,
+      "rmse": 25328.96999758247,
+      "r2": 0.8978579967574327
+    }
+  }
+]
